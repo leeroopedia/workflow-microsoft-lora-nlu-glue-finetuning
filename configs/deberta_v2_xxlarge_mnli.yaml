@@ -1,0 +1,42 @@
+# DeBERTa V2 XXLarge LoRA fine-tuning on MNLI
+# Reproduces the LoRA paper results for DeBERTa V2 XXLarge on MNLI.
+#
+# Usage:
+#   python scripts/train.py --config configs/deberta_v2_xxlarge_mnli.yaml
+
+# Model
+model_name_or_path: microsoft/deberta-v2-xxlarge
+
+# Task
+task_name: mnli
+
+# LoRA
+apply_lora: true
+lora_r: 16
+lora_alpha: 32
+
+# Training
+do_train: true
+do_eval: true
+max_seq_length: 256
+per_device_train_batch_size: 8
+learning_rate: 1.0e-4
+num_train_epochs: 5
+warmup_steps: 1000
+weight_decay: 0.0
+fp16: true
+cls_dropout: 0.15
+seed: 0
+use_deterministic_algorithms: true
+
+# Logging / Saving
+logging_steps: 10
+evaluation_strategy: steps
+eval_steps: 500
+save_strategy: steps
+save_steps: 500
+overwrite_output_dir: true
+
+# Output
+output_dir: outputs/deberta_v2_xxlarge_mnli/model
+logging_dir: outputs/deberta_v2_xxlarge_mnli/log
